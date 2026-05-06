@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI SOC — Cybersecurity Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>AI Security Operations Center</h1>
+    <p class="subtitle">Multi-agent threat detection &amp; response (demo)</p>
+  </header>
+
+  <section class="stats">
+    <div class="card"><span>Events</span><strong id="stat-total">0</strong></div>
+    <div class="card"><span>Alerts</span><strong id="stat-alerts">0</strong></div>
+    <div class="card"><span>Blocked</span><strong id="stat-blocked">0</strong></div>
+    <div class="card">
+      <span>Latest risk</span>
+      <strong id="stat-risk">—</strong>
+      <small id="stat-level"></small>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button id="btn-tick">Generate event</button>
+    <label><input type="checkbox" id="auto" checked /> Auto-stream every 2s</label>
+  </section>
+
+  <section>
+    <h2>Live event feed</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th><th>Source</th><th>User</th><th>Message</th>
+          <th>Type</th><th>Risk</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="feed"></tbody>
+    </table>
+  </section>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
